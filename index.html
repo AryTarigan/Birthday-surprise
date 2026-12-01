@@ -1,0 +1,556 @@
+```html
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>A Little Birthday Surprise 🎂</title>
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600&family=Playfair+Display:ital,wght@0,500;0,600;1,500&display=swap');
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: 'DM Sans', sans-serif;
+  background: #fff8f5;
+  color: #57454a;
+  overflow-x: hidden;
+}
+
+/* Background */
+.background {
+  position: fixed;
+  inset: 0;
+  background:
+    radial-gradient(circle at 20% 20%, #ffe5e8 0, transparent 40%),
+    radial-gradient(circle at 80% 80%, #f8e5cf 0, transparent 40%),
+    #fff8f5;
+  z-index: -2;
+}
+
+/* Floating decorations */
+.float {
+  position: fixed;
+  bottom: -30px;
+  opacity: .5;
+  pointer-events: none;
+  animation: floatUp linear forwards;
+  z-index: -1;
+}
+
+@keyframes floatUp {
+  from {
+    transform: translateY(0) rotate(0deg);
+    opacity: .6;
+  }
+  to {
+    transform: translateY(-110vh) rotate(180deg);
+    opacity: 0;
+  }
+}
+
+/* Main */
+.container {
+  width: 100%;
+  max-width: 720px;
+  margin: auto;
+  padding: 55px 22px;
+  text-align: center;
+}
+
+.small-title {
+  color: #c18a92;
+  letter-spacing: 4px;
+  text-transform: uppercase;
+  font-size: 12px;
+}
+
+h1 {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(38px, 8vw, 65px);
+  color: #a65d73;
+  line-height: 1.2;
+  margin: 20px 0;
+}
+
+.subtitle {
+  color: #8e7a7e;
+  font-size: 15px;
+}
+
+/* Photo */
+.photo-card {
+  margin: 40px auto 25px;
+  max-width: 520px;
+  width: 100%;
+  padding: 12px;
+  background: rgba(255,255,255,.85);
+  border-radius: 24px;
+  box-shadow: 0 15px 45px rgba(164,100,120,.15);
+  transform: rotate(-1deg);
+  animation: appear 1.2s ease;
+}
+
+.photo-card img {
+  display: block;
+  width: 100%;
+  height: 440px;
+  object-fit: cover;
+  border-radius: 17px;
+}
+
+.photo-caption {
+  padding: 15px 5px 8px;
+  font-family: 'Playfair Display', serif;
+  font-style: italic;
+  color: #ad7685;
+}
+
+@keyframes appear {
+  from {
+    opacity: 0;
+    transform: translateY(25px) scale(.96);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) rotate(-1deg) scale(1);
+  }
+}
+
+/* Message */
+.message-card {
+  margin: 35px auto;
+  padding: 35px 26px;
+  background: rgba(255,255,255,.65);
+  border: 1px solid #f4dfe2;
+  border-radius: 25px;
+  max-width: 580px;
+  box-shadow: 0 10px 30px rgba(190,135,150,.08);
+}
+
+.message-card h2 {
+  font-family: 'Playfair Display', serif;
+  font-size: 28px;
+  font-weight: 500;
+  color: #ad687b;
+  margin-bottom: 22px;
+}
+
+.message-card p {
+  font-size: 15px;
+  line-height: 2;
+  margin-bottom: 14px;
+}
+
+/* Cake */
+.cake-section {
+  margin: 55px 0 30px;
+}
+
+.cake-section h2 {
+  font-family: 'Playfair Display', serif;
+  color: #ad687b;
+  font-size: 30px;
+  margin-bottom: 12px;
+}
+
+.cake {
+  position: relative;
+  width: 220px;
+  height: 200px;
+  margin: 45px auto 15px;
+  animation: cakeFloat 3s ease-in-out infinite;
+}
+
+@keyframes cakeFloat {
+  0%,100% { transform: translateY(0); }
+  50% { transform: translateY(-8px); }
+}
+
+.plate {
+  position: absolute;
+  bottom: 0;
+  left: -15px;
+  width: 250px;
+  height: 22px;
+  background: #fff;
+  border-radius: 50%;
+  box-shadow: 0 6px 12px #dfc2c7;
+}
+
+.cake-bottom {
+  position: absolute;
+  bottom: 20px;
+  width: 210px;
+  height: 70px;
+  background: #e7a7ad;
+  border-radius: 14px 14px 20px 20px;
+  border-bottom: 8px solid #ce8998;
+}
+
+.cake-middle {
+  position: absolute;
+  bottom: 83px;
+  left: 15px;
+  width: 180px;
+  height: 55px;
+  background: #f5c8b5;
+  border-radius: 14px 14px 8px 8px;
+}
+
+.icing {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 15px;
+  background: #fff4e7;
+  border-radius: 12px;
+}
+
+.icing::before,
+.icing::after {
+  content: "";
+  position: absolute;
+  top: 8px;
+  width: 16px;
+  height: 22px;
+  background: #fff4e7;
+  border-radius: 0 0 10px 10px;
+}
+
+.icing::before { left: 35px; }
+.icing::after { right: 40px; }
+
+.candle {
+  position: absolute;
+  bottom: 138px;
+  left: 103px;
+  width: 14px;
+  height: 42px;
+  background: repeating-linear-gradient(
+    45deg,
+    #fff 0 5px,
+    #f3a5b6 5px 10px
+  );
+  border-radius: 4px;
+}
+
+.flame {
+  position: absolute;
+  top: -24px;
+  left: -4px;
+  width: 22px;
+  height: 26px;
+  background: radial-gradient(ellipse at 50% 65%, #fff8be 15%, #ffb347 50%, #ff7c43 75%);
+  border-radius: 50% 50% 45% 45%;
+  transform-origin: bottom center;
+  animation: flicker .5s infinite alternate;
+  filter: drop-shadow(0 0 8px #ffb74d);
+}
+
+@keyframes flicker {
+  from { transform: rotate(-5deg) scale(1); }
+  to { transform: rotate(5deg) scale(1.1); }
+}
+
+/* Button */
+button {
+  border: none;
+  padding: 15px 28px;
+  border-radius: 50px;
+  background: #bc7589;
+  color: white;
+  font-size: 14px;
+  font-family: inherit;
+  cursor: pointer;
+  box-shadow: 0 7px 20px rgba(188,117,137,.25);
+  transition: .3s;
+}
+
+button:hover {
+  transform: translateY(-3px);
+  background: #a95f75;
+}
+
+.wish {
+  max-height: 0;
+  overflow: hidden;
+  opacity: 0;
+  transition: all 1.2s ease;
+  margin-top: 0;
+}
+
+.wish.show {
+  max-height: 500px;
+  opacity: 1;
+  margin-top: 28px;
+}
+
+.wish p {
+  font-family: 'Playfair Display', serif;
+  font-size: 19px;
+  line-height: 1.9;
+  color: #a65d73;
+}
+
+/* Music */
+.music-btn {
+  margin-top: 25px;
+  background: #fff;
+  color: #ad687b;
+  border: 1px solid #efd5dc;
+  box-shadow: none;
+}
+
+/* Footer */
+.footer {
+  padding: 40px 15px 20px;
+  color: #b68d96;
+  font-size: 12px;
+  letter-spacing: 1px;
+}
+
+.sparkle {
+  color: #d5a2ac;
+  font-size: 22px;
+  margin: 20px;
+}
+
+@media (max-width: 500px) {
+  .container {
+    padding: 40px 16px;
+  }
+
+  .photo-card img {
+    height: 360px;
+  }
+
+  .message-card {
+    padding: 28px 20px;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<div class="background"></div>
+
+<div class="container">
+
+  <div class="small-title">A little surprise for someone special</div>
+
+  <h1>Happy Birthday ✨</h1>
+
+  <p class="subtitle">
+    Today is a little more beautiful because it's your day.
+  </p>
+
+  <!-- PHOTO -->
+  <div class="photo-card">
+    <img src="foto.jpg" alt="Birthday girl">
+    <div class="photo-caption">
+      A little memory, a lovely person.
+    </div>
+  </div>
+
+  <!-- BIRTHDAY MESSAGE -->
+  <div class="message-card">
+
+    <h2>For Your Special Day 🤍</h2>
+
+    <p>
+      Happy birthday to you.
+      Semoga hari ini dipenuhi hal-hal sederhana
+      yang bisa membuatmu tersenyum lebih banyak.
+    </p>
+
+    <p>
+      Terima kasih sudah menjadi seseorang
+      dengan cerita, tawa, dan keunikanmu sendiri.
+      Mungkin kamu nggak selalu sadar,
+      tapi kehadiranmu bisa membuat hari seseorang
+      terasa sedikit lebih baik.
+    </p>
+
+    <p>
+      Di umur yang baru ini,
+      semoga lebih banyak hal baik datang menghampirimu.
+      Semoga semua yang sedang kamu perjuangkan
+      perlahan menemukan jalannya.
+    </p>
+
+  </div>
+
+  <!-- CAKE -->
+  <div class="cake-section">
+
+    <h2>A cake just for you 🎂</h2>
+
+    <p>
+      Make a wish.
+      You deserve beautiful things.
+    </p>
+
+    <div class="cake">
+      <div class="plate"></div>
+      <div class="cake-bottom"></div>
+      <div class="cake-middle">
+        <div class="icing"></div>
+      </div>
+      <div class="candle">
+        <div class="flame"></div>
+      </div>
+    </div>
+
+    <button onclick="blowCandle()">
+      ✨ Make a Wish
+    </button>
+
+  </div>
+
+  <!-- SECRET WISH -->
+  <div class="message-card">
+
+    <button onclick="openWish()">
+      🎁 There's something I want to say
+    </button>
+
+    <div class="wish" id="wish">
+
+      <p>
+        Semoga kamu selalu punya alasan untuk bahagia,
+        seseorang untuk bercerita,
+        tempat untuk pulang saat lelah,
+        dan keberanian untuk mengejar semua yang kamu impikan.
+      </p>
+
+      <p>
+        Dan semoga, di antara banyak hal baik
+        yang datang ke hidupmu,
+        ada kesempatan untuk kita menciptakan
+        lebih banyak cerita menyenangkan bersama.
+      </p>
+
+      <p>
+        Have the loveliest birthday.
+        You deserve it. 🤍
+      </p>
+
+    </div>
+
+  </div>
+
+  <div class="sparkle">✦ &nbsp; ✧ &nbsp; ✦</div>
+
+  <div class="footer">
+    MADE WITH A LITTLE THOUGHT & A LOT OF WARM WISHES
+  </div>
+
+</div>
+
+<!-- MUSIC -->
+<audio id="music" loop autoplay>
+  <source src="music.mp3" type="audio/mpeg">
+</audio>
+
+<script>
+
+// Birthday music autoplay attempt
+const music = document.getElementById("music");
+music.volume = 0.35;
+
+music.play().catch(() => {
+  // Browser may block autoplay.
+  // Start music after the first interaction anywhere on the page.
+  const startMusic = () => {
+    music.play().catch(() => {});
+    document.removeEventListener("click", startMusic);
+  };
+  document.addEventListener("click", startMusic);
+});
+
+// Secret wish
+function openWish() {
+  document.getElementById("wish").classList.toggle("show");
+}
+
+// Candle interaction
+function blowCandle() {
+  const flame = document.querySelector(".flame");
+
+  if (flame.style.display !== "none") {
+    flame.style.display = "none";
+
+    document.querySelector(".cake-section p").innerText =
+      "Wish made! ✨ Semoga satu per satu menjadi nyata.";
+
+    confetti();
+  } else {
+    flame.style.display = "block";
+  }
+}
+
+// Confetti
+function confetti() {
+  const symbols = ["✨", "💗", "🎉", "🌸", "💫"];
+
+  for (let i = 0; i < 45; i++) {
+    const item = document.createElement("div");
+
+    item.innerText = symbols[Math.floor(Math.random() * symbols.length)];
+    item.style.position = "fixed";
+    item.style.left = Math.random() * 100 + "vw";
+    item.style.top = "-20px";
+    item.style.fontSize = (12 + Math.random() * 20) + "px";
+    item.style.zIndex = "999";
+    item.style.pointerEvents = "none";
+
+    document.body.appendChild(item);
+
+    const duration = 2000 + Math.random() * 3000;
+
+    item.animate(
+      [
+        { transform: "translateY(0) rotate(0)", opacity: 1 },
+        { transform: `translateY(100vh) rotate(${Math.random()*500}deg)`, opacity: 0 }
+      ],
+      {
+        duration: duration,
+        easing: "ease-out"
+      }
+    );
+
+    setTimeout(() => item.remove(), duration);
+  }
+}
+
+// Floating stars & hearts
+function createFloat() {
+  const item = document.createElement("div");
+  item.className = "float";
+
+  const symbols = ["♡", "✦", "✧", "♥", "✨"];
+  item.innerText = symbols[Math.floor(Math.random() * symbols.length)];
+
+  item.style.left = Math.random() * 100 + "vw";
+  item.style.fontSize = (12 + Math.random() * 22) + "px";
+  item.style.animationDuration = (6 + Math.random() * 6) + "s";
+
+  document.body.appendChild(item);
+
+  setTimeout(() => item.remove(), 12000);
+}
+
+setInterval(createFloat, 450);
+
+</script>
+</body>
+</html>
+```
